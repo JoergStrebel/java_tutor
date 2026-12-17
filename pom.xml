@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>de.jtutor</groupId>
+  <artifactId>java-tutor</artifactId>
+  <version>1.0</version>
+  <packaging>jar</packaging>
+
+  <name>Java in 10 Steps</name>
+  <description>A muscle-memory tutorial for modern Java (21+)</description>
+
+  <properties>
+    <!--
+      release=21 means: use JDK 21 language features and check against the JDK 21 API,
+      no matter which newer JDK is actually compiling. Everything you write here is
+      therefore valid on any JDK 21 or newer. The appendix (step11_modern) explains
+      which JDK 24/25 features are deliberately left out because of this line.
+    -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Flipped to true by:  mvn test -Djtutor.solutions=true  -->
+    <jtutor.solutions>false</jtutor.solutions>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.0.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.0</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+        <configuration>
+          <!--
+            Surefire runs the tests in a SEPARATE JVM. A -D on the mvn command line does
+            not automatically reach that JVM, so the property has to be handed over here
+            explicitly. Without these three lines, -Djtutor.solutions=true would silently
+            do nothing.
+          -->
+          <systemPropertyVariables>
+            <jtutor.solutions>${jtutor.solutions}</jtutor.solutions>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
